@@ -10,7 +10,7 @@ def parse_arguments():
     parser.add_argument(
         "--min_count_threshold",
         type=int,
-        default=3,
+        default=10,
         help="The minimum count threshold for word frequency display",
     )
     parser.add_argument(

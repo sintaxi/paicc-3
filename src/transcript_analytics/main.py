@@ -33,12 +33,12 @@ def main():
         word: count for word, count in word_count.items() 
         if count > args.min_count_threshold
     }
-    
-    # Display the word frequencies as a horizontal bar chart
-    word_count_bar_chart(threshold_word_count)
 
     # Analyze the transcript and format the output
     analysis = analyze_transcript(transcript_content, word_count)
+    
+    # Display the word frequencies as a horizontal bar chart
+    word_count_bar_chart(threshold_word_count)
     
     # Format the analysis based on the chosen output format
     if args.output_format == "json":
