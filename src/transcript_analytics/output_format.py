@@ -1,4 +1,5 @@
 import json
+import yaml
 from .data_types import TranscriptAnalysis
 
 
@@ -20,6 +21,11 @@ def format_as_str(transcript: TranscriptAnalysis) -> str:
 def format_as_json(transcript: TranscriptAnalysis) -> str:
     """Format transcript analysis as JSON string."""
     return transcript.model_dump_json(indent=2)
+
+
+def format_as_yaml(transcript: TranscriptAnalysis) -> str:
+    """Format transcript analysis as YAML string."""
+    return yaml.dump(transcript.model_dump(), default_flow_style=False, indent=2)
 
 
 def format_as_markdown(transcript: TranscriptAnalysis) -> str:

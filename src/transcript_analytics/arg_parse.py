@@ -16,7 +16,7 @@ def parse_arguments():
     parser.add_argument(
         "--output_format",
         type=str,
-        choices=["text", "json", "markdown"],
+        choices=["text", "json", "markdown", "yaml"],
         default="text",
         help="Output format for the analysis (default: text)",
     )
