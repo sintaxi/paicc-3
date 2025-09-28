@@ -3,6 +3,7 @@ from .arg_parse import parse_arguments
 from .constants import word_blacklist
 from .llm import analyze_transcript
 from .output_format import format_as_str, format_as_json, format_as_markdown
+from .chart import word_count_bar_chart
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -27,12 +28,14 @@ def main():
             else:
                 word_count[word] = 1
 
-    # Display the word frequencies sorted by count in descending order
-    for word, count in sorted(
-        word_count.items(), key=lambda item: item[1], reverse=True
-    ):
-        if count > args.min_count_threshold:
-            print(f"{word} ({count}): {'#' * count}")
+    # Filter words by threshold
+    threshold_word_count = {
+        word: count for word, count in word_count.items() 
+        if count > args.min_count_threshold
+    }
+    
+    # Display the word frequencies as a horizontal bar chart
+    word_count_bar_chart(threshold_word_count)
 
     # Analyze the transcript and format the output
     analysis = analyze_transcript(transcript_content, word_count)
