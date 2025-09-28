@@ -13,4 +13,11 @@ def parse_arguments():
         default=3,
         help="The minimum count threshold for word frequency display",
     )
+    parser.add_argument(
+        "--output_format",
+        type=str,
+        choices=["text", "json", "markdown"],
+        default="text",
+        help="Output format for the analysis (default: text)",
+    )
     return parser.parse_args()
